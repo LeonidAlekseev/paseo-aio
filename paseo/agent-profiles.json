@@ -4,7 +4,7 @@
     "name": "Orchestrator",
     "color": "orange",
     "provider": "claude",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "modeId": "auto",
     "thinkingOptionId": "medium",
     "notes": "Оркестратор разработки (скилл orchestrate). Планирует через Pocock, запускает исполнителей через Paseo. Не исполнитель."
@@ -15,7 +15,7 @@
     "icon": "code",
     "color": "orange",
     "provider": "claude",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "modeId": "auto",
     "thinkingOptionId": "medium",
     "notes": "Тикет ВЫСОКОЙ сложности: рефакторинг, обширные изменения, миграции, публичный API, кросс-модульная логика, архитектура."
@@ -26,7 +26,7 @@
     "icon": "code",
     "color": "amber",
     "provider": "claude",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "modeId": "auto",
     "thinkingOptionId": "medium",
     "notes": "Тикет СРЕДНЕЙ сложности: типовая фича, багфикс, несколько модулей, UI-код, фикс по ревью."
@@ -70,7 +70,7 @@
     "icon": "eye",
     "color": "amber",
     "provider": "claude",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "modeId": "auto",
     "thinkingOptionId": "medium",
     "notes": "Ревьюер для code-review (оси Standards и Spec). Только чтение, отчёт до 400 слов."
@@ -81,7 +81,7 @@
     "icon": "microscope",
     "color": "amber",
     "provider": "claude",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "modeId": "auto",
     "thinkingOptionId": "medium",
     "notes": "Исследование кода репо (как устроено X, exploration-субагент implement-spec). Через CodeGraph. Только чтение, отчёт в Markdown-файл."
@@ -103,7 +103,7 @@
     "icon": "palette",
     "color": "amber",
     "provider": "codex",
-    "model": "gpt-6-luna",
+    "model": "gpt-6.2-sol",
     "modeId": "auto",
     "thinkingOptionId": "medium",
     "notes": "Генерация картинок и UI-ассетов (PNG на прозрачном фоне для сайта). Единственная задача GPT кроме второго мнения."
@@ -114,7 +114,7 @@
     "icon": "brain",
     "color": "amber",
     "provider": "codex",
-    "model": "gpt-6-luna",
+    "model": "gpt-6.2-sol",
     "modeId": "auto",
     "thinkingOptionId": "medium",
     "notes": "Второе мнение по архитектуре, когда нужно (другое семейство моделей). Только чтение, код не менять."

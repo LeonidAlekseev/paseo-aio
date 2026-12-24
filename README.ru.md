@@ -2,14 +2,14 @@
 
 [🇬🇧 English](README.md) | **🇷🇺 Русский**
 
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-2.1.316-d97757)](https://claude.com/claude-code)
-[![Paseo](https://img.shields.io/badge/Paseo-0.17.4-black)](https://paseo.sh)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-2.1.357-d97757)](https://claude.com/claude-code)
+[![Paseo](https://img.shields.io/badge/Paseo-0.22.4-black)](https://paseo.sh)
 [![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)](#проверенные-версии)
 [![Shell](https://img.shields.io/badge/install-bash-4EAA25?logo=gnubash&logoColor=white)](install.sh)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Оркестрированная разработка в Claude Code, которая ставится одной командой. Процесс ведут скиллы Matt Pocock. Paseo
-запускает исполнителей по профилям моделей. Оркестратор на Opus 5.5 планирует работу, раздаёт тикеты и вливает
+запускает исполнителей по профилям моделей. Оркестратор на Opus 5.6 планирует работу, раздаёт тикеты и вливает
 результат в `dev`.
 
 > [!WARNING]
@@ -115,12 +115,12 @@ SKIP_INSTALL=1 ./install.sh
 
 | Настройка                    | Значение                                                               |
 | ---------------------------- | ---------------------------------------------------------------------- |
-| Плагины                      | better-paseo, prompt-manager, resources, shell-yeah, usage-auto-resume |
+| Плагины                      | better-paseo, prompt-manager, resources, shell-yeah, usage-auto-resume, design-canvas, skills |
 | MCP внутри агентов           | включён                                                                |
 | Browser tools                | выключены, браузер — это Playwright CLI                                |
 | Автоархивация после merge    | включена                                                               |
-| Провайдеры                   | Antigravity включён, OpenCode, Pi и Muse выключены                     |
-| Профили агентов              | 12, см. [Маршрутизация моделей](#маршрутизация-моделей)                |
+| Провайдеры                   | Antigravity и OpenCode включены, Pi и Muse выключены                   |
+| Профили агентов              | 14, см. [Маршрутизация моделей](#маршрутизация-моделей)                |
 
 Адрес демона, CORS, relay и ключи установщик не трогает.
 
@@ -131,6 +131,13 @@ SKIP_INSTALL=1 ./install.sh
 - **Тема Pure Black**: выберите её в настройках приложения Paseo. Тема хранится в приложении, а не в демоне.
 - **Диктовка через локальный Whisper**: в настройках приложения Paseo включите диктовку с локальной моделью
   `whisper-turbo`.
+
+- **Скиллы для дизайна интерфейсов**, каждый из своего репозитория и под своей лицензией:
+  [better-* и другие](https://github.com/jakubkrehel/skills), [impeccable](https://github.com/pbakaus/impeccable),
+  [hallmark](https://github.com/Nutlope/hallmark), [huashu-design](https://github.com/alchaincyf/huashu-design),
+  [taste-skill](https://github.com/Leonxlnx/taste-skill),
+  [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill),
+  [web-design-guidelines](https://github.com/vercel-labs/agent-skills), [shadcn](https://github.com/shadcn-ui/ui).
 
 ### В каждом репозитории
 
@@ -178,17 +185,17 @@ SKIP_INSTALL=1 ./install.sh
 
 | Профиль               | Модель                         | Мышление | Задачи                                                      |
 | --------------------- | ------------------------------ | :------: | ----------------------------------------------------------- |
-| `orchestrator`        | Opus 5.5                       |  medium  | Планирование, маршрутизация, ответы исполнителям, merge     |
-| `implementer-heavy`   | Opus 5.5                       |  medium  | Рефакторинг, обширные изменения, миграции, публичный API    |
-| `implementer-medium`  | Sonnet 5.5                     |  medium  | Типовые фичи и багфиксы, UI-код, фиксы по ревью             |
+| `orchestrator`        | Opus 5.6                       |  medium  | Планирование, маршрутизация, ответы исполнителям, merge     |
+| `implementer-heavy`   | Opus 5.6                       |  medium  | Рефакторинг, обширные изменения, миграции, публичный API    |
+| `implementer-medium`  | Sonnet 5.6                     |  medium  | Типовые фичи и багфиксы, UI-код, фиксы по ревью             |
 | `implementer-light`   | Haiku 5.5                      |  medium  | Лёгкие правки, до ~3 файлов                                 |
 | `implementer-trivial` | Haiku 5.5                      |   low    | Переименования, бойлерплейт, тексты                         |
 | `merger`              | Haiku 5.5                      |  medium  | Вливание тикетов в integration-ветку                        |
-| `reviewer`            | Sonnet 5.5                     |  medium  | Оси Standards и Spec в `code-review`                        |
-| `code-research`       | Sonnet 5.5                     |  medium  | Исследование кода                                           |
+| `reviewer`            | Sonnet 5.6                     |  medium  | Оси Standards и Spec в `code-review`                        |
+| `code-research`       | Sonnet 5.6                     |  medium  | Исследование кода                                           |
 | `web-research`        | Gemini 4 Hydrogen (Antigravity) |   high   | Исследование в интернете                                    |
-| `images`              | GPT-6-Luna (Codex)             |  medium  | Картинки, PNG на прозрачном фоне                            |
-| `advisor-chatgpt`     | GPT-6-Luna (Codex)             |  medium  | Второе мнение по архитектуре (другое семейство моделей)     |
+| `images`              | GPT-6.2-Sol (Codex)            |  medium  | Картинки, PNG на прозрачном фоне                            |
+| `advisor-chatgpt`     | GPT-6.2-Sol (Codex)            |  medium  | Второе мнение по архитектуре (другое семейство моделей)     |
 | `advisor-gemini`      | Gemini 4 Hydrogen (Antigravity)|  medium  | Второе мнение по архитектуре, семейство Gemini, режим plan  |
 | `advisor-fable`       | Fable 5.2                      |  medium  | Второе мнение по архитектуре, самая сильная Claude, режим plan |
 | `arbiter`             | Fable 5.2                      |  medium  | Спорные замечания и неразрешённые споры                     |
@@ -219,6 +226,9 @@ SKIP_INSTALL=1 ./install.sh
 - **Ветки**: `integration/<spec>` от `origin/dev`, `ticket/<N>-<slug>` от integration-ветки. Без rebase и force push.
   `main` меняется только при релизе.
 - **Issues** закрываются сразу после merge в `dev`. Нет ни TODO-файла, ни метки `in-dev`.
+- **e2e** запускает только оркестратор, один раз на integration-ветку. Исполнители пишут тесты и перечисляют их в
+  отчёте.
+- **Язык**: задания и отчёты исполнителей на английском, с вами оркестратор говорит на вашем языке.
 - **Конвейер ревью**: тесты → `/ponytail-review` у исполнителя → `code-review` в конце спеки.
 - **Приоритет при конфликте**: тесты > спека/тикет > Ponytail > advisor/arbiter. Один раунд исправлений на каждое
   ревью. Повторный спор решает `arbiter`, неразрешённый — вы.
@@ -238,19 +248,19 @@ SKIP_INSTALL=1 ./install.sh
 
 ## Проверенные версии
 
-Стек проверен 2026-11-01 на Linux:
+Стек проверен 2026-12-24 на Linux:
 
 | Компонент                  | Версия                                                                                                          |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Claude Code                | 2.1.316                                                                                                         |
-| Paseo                      | 0.17.4                                                                                                          |
+| Claude Code                | 2.1.357                                                                                                         |
+| Paseo                      | 0.22.4                                                                                                          |
 | Node                       | v26.13.0                                                                                                        |
 | RTK                        | 1.1.0                                                                                                           |
-| CodeGraph                  | 1.6.2                                                                                                           |
+| CodeGraph                  | 1.6.7                                                                                                           |
 | @playwright/cli            | 0.1.23                                                                                                          |
 | Плагин ponytail            | 5.3.3                                                                                                           |
 | Плагин mattpocock-skills   | 1.3.1                                                                                                           |
-| Плагины Paseo              | better-paseo `f7dcded`, prompt-manager `74d00ca`, resources `e3ecb0b`, shell-yeah 1.3.1, usage-auto-resume `b115098` |
+| Плагины Paseo              | better-paseo `e67ea3f`, prompt-manager `74d00ca`, resources `e3ecb0b`, shell-yeah 1.5.1, usage-auto-resume `4314d20`, design-canvas 0.5.0, skills 0.4.0 |
 
 > [!CAUTION]
 > На более новых версиях стек не проверялся. После обновления убедитесь, что `orchestrate` находит скиллы Pocock по
