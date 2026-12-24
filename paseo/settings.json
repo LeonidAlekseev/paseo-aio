@@ -18,7 +18,7 @@
         "enabled": true
       },
       "opencode": {
-        "enabled": false
+        "enabled": true
       },
       "pi": {
         "enabled": false

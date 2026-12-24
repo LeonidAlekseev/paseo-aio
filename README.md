@@ -2,14 +2,14 @@
 
 **🇬🇧 English** | [🇷🇺 Русский](README.ru.md)
 
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-2.1.316-d97757)](https://claude.com/claude-code)
-[![Paseo](https://img.shields.io/badge/Paseo-0.17.4-black)](https://paseo.sh)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-2.1.357-d97757)](https://claude.com/claude-code)
+[![Paseo](https://img.shields.io/badge/Paseo-0.22.4-black)](https://paseo.sh)
 [![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)](#tested-versions)
 [![Shell](https://img.shields.io/badge/install-bash-4EAA25?logo=gnubash&logoColor=white)](install.sh)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A one-command setup for orchestrated development in Claude Code. Matt Pocock's skills run the engineering process,
-Paseo starts executor agents from model profiles, and an Opus 5.5 orchestrator plans the work, routes tickets and
+Paseo starts executor agents from model profiles, and an Opus 5.6 orchestrator plans the work, routes tickets and
 merges the result into `dev`.
 
 > [!WARNING]
@@ -117,12 +117,12 @@ What the installer does:
 
 | Setting                         | Value                                                                        |
 | ------------------------------- | ---------------------------------------------------------------------------- |
-| Plugins                         | better-paseo, prompt-manager, resources, shell-yeah, usage-auto-resume       |
+| Plugins                         | better-paseo, prompt-manager, resources, shell-yeah, usage-auto-resume, design-canvas, skills |
 | MCP injected into agents        | on                                                                           |
 | Browser tools                   | off. The browser is Playwright CLI                                           |
 | Auto-archive after merge        | on                                                                           |
-| Providers                       | Antigravity on. OpenCode, Pi and Muse off                                    |
-| Agent profiles                  | 12, see [Model Routing](#model-routing)                                      |
+| Providers                       | Antigravity and OpenCode on. Pi and Muse off                                  |
+| Agent profiles                  | 14, see [Model Routing](#model-routing)                                      |
 
 The daemon address, CORS, relay and keys are never touched.
 
@@ -132,6 +132,13 @@ These are not applied by the installer. Turn them on by hand if you want them:
 
 - **Theme: Pure Black**. Choose it in the Paseo app settings. The theme is stored by the app, not by the daemon.
 - **Dictation with local Whisper**. In the Paseo app settings, enable dictation with the local `whisper-turbo` model.
+
+- **Design skills** for UI work, each from its own repository and under its own license:
+  [better-* and friends](https://github.com/jakubkrehel/skills), [impeccable](https://github.com/pbakaus/impeccable),
+  [hallmark](https://github.com/Nutlope/hallmark), [huashu-design](https://github.com/alchaincyf/huashu-design),
+  [taste-skill](https://github.com/Leonxlnx/taste-skill),
+  [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill),
+  [web-design-guidelines](https://github.com/vercel-labs/agent-skills), [shadcn](https://github.com/shadcn-ui/ui).
 
 ### Per repository
 
@@ -179,17 +186,17 @@ Slash commands (`/to-spec`, `/grill-me`, `/wayfinder` and so on) run exactly as 
 
 | Profile               | Model                          | Thinking | Tasks                                                           |
 | --------------------- | ------------------------------ | :------: | --------------------------------------------------------------- |
-| `orchestrator`        | Opus 5.5                       |  medium  | Planning, routing, answering executor questions, merging         |
-| `implementer-heavy`   | Opus 5.5                       |  medium  | Refactoring, extensive changes, migrations, public API          |
-| `implementer-medium`  | Sonnet 5.5                     |  medium  | Typical features and bug fixes, UI code, fixes after review     |
+| `orchestrator`        | Opus 5.6                       |  medium  | Planning, routing, answering executor questions, merging         |
+| `implementer-heavy`   | Opus 5.6                       |  medium  | Refactoring, extensive changes, migrations, public API          |
+| `implementer-medium`  | Sonnet 5.6                     |  medium  | Typical features and bug fixes, UI code, fixes after review     |
 | `implementer-light`   | Haiku 5.5                      |  medium  | Light changes, up to ~3 files                                   |
 | `implementer-trivial` | Haiku 5.5                      |   low    | Renames, boilerplate, plain text rewrites                       |
 | `merger`              | Haiku 5.5                      |  medium  | Merging tickets into the integration branch                     |
-| `reviewer`            | Sonnet 5.5                     |  medium  | Standards and Spec axes of `code-review`                        |
-| `code-research`       | Sonnet 5.5                     |  medium  | Researching the codebase                                        |
+| `reviewer`            | Sonnet 5.6                     |  medium  | Standards and Spec axes of `code-review`                        |
+| `code-research`       | Sonnet 5.6                     |  medium  | Researching the codebase                                        |
 | `web-research`        | Gemini 4 Hydrogen (Antigravity) |   high   | Research that needs the internet                                |
-| `images`              | GPT-6-Luna (Codex)             |  medium  | Images, PNG with transparent background                         |
-| `advisor-chatgpt`     | GPT-6-Luna (Codex)             |  medium  | Second opinion on architecture (a different model family)       |
+| `images`              | GPT-6.2-Sol (Codex)            |  medium  | Images, PNG with transparent background                         |
+| `advisor-chatgpt`     | GPT-6.2-Sol (Codex)            |  medium  | Second opinion on architecture (a different model family)       |
 | `advisor-gemini`      | Gemini 4 Hydrogen (Antigravity)|  medium  | Second opinion on architecture, Gemini family, plan mode        |
 | `advisor-fable`       | Fable 5.2                      |  medium  | Second opinion on architecture, strongest Claude model, plan mode |
 | `arbiter`             | Fable 5.2                      |  medium  | Disputed review remarks and unresolved disputes                 |
@@ -218,6 +225,9 @@ Only Claude models write code. At most 3 code-writing agents run at the same tim
 - **Branches**: `integration/<spec>` from `origin/dev`, `ticket/<N>-<slug>` from the integration branch. No rebase, no
   force push. `main` only changes on release.
 - **Issues** are closed right after the merge into `dev`. There is no TODO file and no `in-dev` label.
+- **e2e** is run by the orchestrator only, once per integration branch. Executors write the specs and list them in the
+  report.
+- **Language**: executors are briefed and report in English, the orchestrator talks to you in your language.
 - **Review pipeline**: tests → `/ponytail-review` by the executor → `code-review` at the end of the spec.
 - **Conflict priority**: tests > spec/ticket > Ponytail > advisor/arbiter. One fix round per review. A repeated dispute
   goes to `arbiter`, and you decide if it is still unresolved.
@@ -238,19 +248,19 @@ Only Claude models write code. At most 3 code-writing agents run at the same tim
 
 ## Tested Versions
 
-Tested together on 2026-11-01, on Linux:
+Tested together on 2026-12-24, on Linux:
 
 | Component                   | Version                                                                                                         |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Claude Code                 | 2.1.316                                                                                                         |
-| Paseo                       | 0.17.4                                                                                                          |
+| Claude Code                 | 2.1.357                                                                                                         |
+| Paseo                       | 0.22.4                                                                                                          |
 | Node                        | v26.13.0                                                                                                        |
 | RTK                         | 1.1.0                                                                                                           |
-| CodeGraph                   | 1.6.2                                                                                                           |
+| CodeGraph                   | 1.6.7                                                                                                           |
 | @playwright/cli             | 0.1.23                                                                                                          |
 | ponytail plugin             | 5.3.3                                                                                                           |
 | mattpocock-skills plugin    | 1.3.1                                                                                                           |
-| Paseo plugins               | better-paseo `f7dcded`, prompt-manager `74d00ca`, resources `e3ecb0b`, shell-yeah 1.3.1, usage-auto-resume `b115098` |
+| Paseo plugins               | better-paseo `e67ea3f`, prompt-manager `74d00ca`, resources `e3ecb0b`, shell-yeah 1.5.1, usage-auto-resume `4314d20`, design-canvas 0.5.0, skills 0.4.0 |
 
 > [!CAUTION]
 > Newer versions were not tested. After an update, check that `orchestrate` still finds the Pocock skills by name and

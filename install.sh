@@ -10,10 +10,10 @@ PASEO_HOME="${PASEO_HOME:-$HOME/.paseo}"
 STAMP="$(date +%s)"
 say() { printf '\n==> %s\n' "$*"; }
 
-# Tested together on 2026-11-01. The installer pulls the LATEST versions; newer ones were not checked.
-TESTED='Claude Code 2.1.316 | Paseo 0.14.0 | Node v26.13.0 | rtk 1.1.0 | codegraph 1.6.2
+# Tested together on 2026-12-24. The installer pulls the LATEST versions; newer ones were not checked.
+TESTED='Claude Code 2.1.357 | Paseo 0.22.4 | Node v26.13.0 | rtk 1.1.0 | codegraph 1.6.7
 @playwright/cli 0.1.23 | ponytail plugin 5.3.3 | mattpocock-skills plugin 1.3.1
-Paseo plugins: better-paseo f7dcded, prompt-manager 74d00ca, resources e3ecb0b, shell-yeah 1.3.1, usage-auto-resume b115098'
+Paseo plugins: better-paseo e67ea3f, prompt-manager 74d00ca, resources e3ecb0b, shell-yeah 1.5.1, usage-auto-resume 4314d20, design-canvas 0.5.0, skills 0.4.0'
 cat <<EOF
 WARNING: this stack was tested only with these versions:
 $TESTED
